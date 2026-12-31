@@ -9,7 +9,6 @@
 :root {
   --pink: #ff4f91;
   --deep: #4a1231;
-  --light: #fff0f6;
 }
 
 * {
@@ -21,17 +20,17 @@ body {
   min-height: 100vh;
   font-family: Georgia, serif;
   color: var(--deep);
-  background: linear-gradient(135deg, #ffe0ec, #fff5f8, #ffd1e3);
   text-align: center;
+  background: linear-gradient(135deg, #ffe0ec, #fff5f8, #ffd1e3);
   overflow-x: hidden;
 }
 
 .panel {
   width: min(92%, 540px);
   min-height: 75vh;
-  margin: 35px auto;
+  margin: 25px auto;
   padding: 35px 24px;
-  background: rgba(255,255,255,.88);
+  background: rgba(255,255,255,.9);
   border-radius: 28px;
   box-shadow: 0 12px 40px rgba(180,50,100,.15);
   display: flex;
@@ -46,28 +45,21 @@ body {
   display: none !important;
 }
 
-h1 {
+h1, h2 {
   color: #d52f78;
+}
+
+h1 {
   font-size: 2.1rem;
 }
 
 h2 {
-  color: #d52f78;
   line-height: 1.5;
 }
 
 p {
   line-height: 1.8;
   font-size: 1.05rem;
-}
-
-.heart {
-  font-size: 65px;
-  animation: beat 1s infinite;
-}
-
-@keyframes beat {
-  50% { transform: scale(1.2); }
 }
 
 button {
@@ -92,6 +84,15 @@ button:active {
   color: #702344;
 }
 
+.heart {
+  font-size: 65px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
 #countdown {
   font-size: 1.6rem;
   color: #d52f78;
@@ -104,51 +105,40 @@ button:active {
   opacity: .75;
 }
 
-.letter {
-  text-align: left;
-  white-space: normal;
-}
-
-.letter p {
-  margin-bottom: 17px;
-}
-
+/* TOMBOL MUSIK */
 .music-dock {
   position: relative;
   z-index: 10;
   width: min(92%, 540px);
   margin: 15px auto 0;
-  padding: 12px;
+  padding: 13px;
   background: rgba(255,255,255,.92);
   border-radius: 20px;
   box-shadow: 0 5px 20px rgba(180,50,100,.15);
 }
 
 .music-dock button {
-  margin: 3px;
+  margin: 8px 0 3px;
 }
 
-.music-frame-wrap {
-  display: none;
-  margin: 12px auto 0;
-  max-width: 100%;
-}
-
-.music-frame-wrap.show {
-  display: block;
-}
-
-.music-frame-wrap iframe {
-  display: block;
-  width: 100%;
-  max-width: 320px;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  margin: auto;
+/* YOUTUBE DISEMBUNYIKAN */
+.music-frame {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -10px;
+  bottom: 0;
   border: 0;
-  border-radius: 12px;
 }
 
+/* SURAT */
+.letter {
+  text-align: left;
+}
+
+/* ANIMASI HATI */
 .floating-heart {
   position: fixed;
   bottom: -30px;
@@ -175,23 +165,23 @@ button:active {
 
 <body>
 
-<!-- PEMUTAR MUSIK: TETAP ADA DI SEMUA HALAMAN -->
+<!-- MUSIK -->
 <div class="music-dock">
   <div>🎵 <strong>Our Special Song</strong> 💗</div>
   <button id="musicButton">▶ Play Our Song</button>
-  <div class="music-frame-wrap" id="musicFrameWrap">
-    <iframe
-      id="musicFrame"
-      title="Menua Bersama - Anggis Devaki"
-      src=""
-      allow="autoplay; encrypted-media; picture-in-picture"
-      allowfullscreen>
-    </iframe>
-  </div>
   <div class="small">Menua Bersama — Anggis Devaki</div>
 </div>
 
-<!-- HALAMAN COUNTDOWN -->
+<!-- PEMUTAR YOUTUBE TERSEMBUNYI -->
+<iframe
+  id="musicFrame"
+  class="music-frame"
+  src=""
+  title="Menua Bersama - Anggis Devaki"
+  allow="autoplay; encrypted-media; picture-in-picture">
+</iframe>
+
+<!-- COUNTDOWN -->
 <section class="panel" id="lock">
   <div class="heart" id="secretHeart">💗</div>
   <h1>For You, Babe</h1>
@@ -201,10 +191,10 @@ button:active {
   <div id="countdown">Loading...</div>
   <p class="small">Ada kejutan kecil yang menunggumu, sayang.</p>
   <button id="openSurprise">Open your surprise 💌</button>
-  <p class="small">Psst... ketuk hati di atas 5 kali untuk membuka lebih awal 💗</p>
+  <p class="small">Ketuk hati di atas 5 kali untuk membuka lebih awal 💗</p>
 </section>
 
-<!-- PERTANYAAN PERTAMA -->
+<!-- PERTANYAAN 1 -->
 <section class="panel hidden" id="quiz1">
   <div class="heart">🥺</div>
   <h2>One little question, babe...</h2>
@@ -213,7 +203,7 @@ button:active {
   <button class="answer1 secondary">Iya dong 😚</button>
 </section>
 
-<!-- PERTANYAAN KEDUA -->
+<!-- PERTANYAAN 2 -->
 <section class="panel hidden" id="quiz2">
   <div class="heart">🫶</div>
   <h2>And one more...</h2>
@@ -225,13 +215,11 @@ button:active {
 <!-- LOVE NOTE -->
 <section class="panel hidden" id="envelope">
   <div class="heart">💗</div>
-  <div id="secretMessage">
-    <h2>
-      Karna kamu maksa sama-sama dan maksa sayang sama aku,
-      This Little Love Note Is for You Babe 🫶🫶😚😚
-    </h2>
-    <button id="continueLetter">Continue, my love 💗</button>
-  </div>
+  <h2>
+    Karna kamu maksa sama-sama dan maksa sayang sama aku,
+    This Little Love Note Is for You Babe 🫶🫶😚😚
+  </h2>
+  <button id="continueLetter">Continue, my love 💗</button>
 </section>
 
 <!-- SURAT TAHUN BARU -->
@@ -288,8 +276,9 @@ button:active {
 </section>
 
 <script>
+
 // =================================
-// NAVIGASI HALAMAN
+// PINDAH HALAMAN
 // =================================
 
 const panels = document.querySelectorAll(".panel");
@@ -301,15 +290,16 @@ function showPanel(id) {
 }
 
 // =================================
-// COUNTDOWN TAHUN BARU 2027
+// COUNTDOWN 2027
 // =================================
 
-const targetDate = new Date("2027-01-01T00:00:00+07:00").getTime();
-const countdown = document.getElementById("countdown");
+const targetDate =
+  new Date("2027-01-01T00:00:00+07:00").getTime();
 
 function updateCountdown() {
   const now = Date.now();
   const distance = targetDate - now;
+  const countdown = document.getElementById("countdown");
 
   if (distance <= 0) {
     countdown.textContent = "HAPPY NEW YEAR 2027! 🎉";
@@ -337,6 +327,7 @@ document.getElementById("openSurprise").addEventListener("click", () => {
 });
 
 // Ketuk hati 5 kali untuk membuka lebih awal
+
 let heartTaps = 0;
 let heartTimer;
 
@@ -376,12 +367,11 @@ document.getElementById("continueLetter").addEventListener("click", () => {
 
 // =================================
 // MUSIK MENUa BERSAMA
-// Mulai dari detik ke-7
+// MULAI DETIK KE-7
 // =================================
 
 const musicButton = document.getElementById("musicButton");
 const musicFrame = document.getElementById("musicFrame");
-const musicFrameWrap = document.getElementById("musicFrameWrap");
 
 let isPlaying = false;
 
@@ -389,17 +379,21 @@ const songURL =
   "https://www.youtube-nocookie.com/embed/utCHHUIbjuQ?autoplay=1&playsinline=1&start=7";
 
 musicButton.addEventListener("click", () => {
+
   if (!isPlaying) {
+
     musicFrame.src = songURL;
-    musicFrameWrap.classList.add("show");
     musicButton.textContent = "⏸ Pause Music";
     isPlaying = true;
+
   } else {
+
     musicFrame.src = "";
-    musicFrameWrap.classList.remove("show");
     musicButton.textContent = "▶ Play Our Song";
     isPlaying = false;
+
   }
+
 });
 
 // =================================
@@ -411,10 +405,13 @@ function createHeart() {
   heart.className = "floating-heart";
 
   const hearts = ["💗", "💕", "💖", "💞", "❤️"];
-  heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+  heart.textContent =
+    hearts[Math.floor(Math.random() * hearts.length)];
 
   heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration = (6 + Math.random() * 5) + "s";
+  heart.style.animationDuration =
+    (6 + Math.random() * 5) + "s";
 
   document.body.appendChild(heart);
 
@@ -422,6 +419,7 @@ function createHeart() {
 }
 
 setInterval(createHeart, 900);
+
 </script>
 
 </body>
