@@ -128,7 +128,11 @@ const qs=[
  {q:'Apakah kamu akan selalu sayang sama aku?',a:['Selalu 💗','Iya dong 😚']},
  {q:'Apakah kamu akan sama aku terus di 2027?',a:['Iya 🥹','Pasti! 💞']}
 ];
-function showQuestion(){document.getElementById('qtext').textContent=qs[step].q;const wrap=document.getElementById('answers');wrap.innerHTML='';qs[step].a.forEach(label=>{const b=document.createElement('button');b.className='answer';b.textContent=label;b.onclick=()=>{step++;if(step<qs.length)showQuestion();else{document.getElementById('quiz').classList.add('hidden');document.getElementById('letter').classList.remove('hidden');celebrate();floatHearts();}};wrap.appendChild(b)});}
+function showQuestion(){document.getElementById('qtext').textContent=qs[step].q;const wrap=document.getElementById('answers');wrap.innerHTML='';qs[step].a.forEach(label=>{const b=document.createElement('button');b.className='answer';b.textContent=label;b.onclick=()=>{step++;if(step<qs.length)showQuestion();else{
+ document.getElementById('quiz').classList.add('hidden');
+ document.getElementById('envelope').classList.remove('hidden');
+ floatHearts();
+}};wrap.appendChild(b)});}
 showQuestion();
 function floatHearts(){for(let i=0;i<18;i++){const e=document.createElement('div');e.className='float';e.textContent=['💗','💖','💕','💘','🩷'][i%5];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(5+Math.random()*6)+'s';e.style.fontSize=(18+Math.random()*25)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),12000)}}
 const canvas=document.getElementById('fx'),ctx=canvas.getContext('2d');let particles=[];
