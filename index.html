@@ -32,7 +32,7 @@ body {
 
 main {
   width: min(92vw, 620px);
-  padding: 30px 22px;
+  padding: 75px 22px 30px;
   position: relative;
   z-index: 2;
 }
@@ -161,26 +161,27 @@ canvas {
   z-index: 3;
 }
 
-.music-box {
-  margin-top: 25px;
-  padding: 15px;
-  background: #fff0f6;
-  border: 1px solid #ffc1d8;
-  border-radius: 20px;
+/* TOMBOL MUSIK */
+.music-control {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 20;
 }
 
-.music-box iframe {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: 0;
-  border-radius: 12px;
-  display: block;
+.music-control button {
+  font-size: 13px;
+  padding: 12px 17px;
+  margin: 0;
 }
 
-.music-title {
-  font-weight: bold;
-  color: #a32d62;
-  margin-bottom: 10px;
+/* PEMUTAR MUSIK */
+.music-frame {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 </style>
 </head>
@@ -189,9 +190,25 @@ canvas {
 
 <canvas id="fx"></canvas>
 
+<!-- TOMBOL MUSIK SELALU TERSEDIA -->
+<div class="music-control">
+  <button id="musicButton">
+    🎵 Play Our Song
+  </button>
+</div>
+
+<iframe
+  id="musicFrame"
+  class="music-frame"
+  src=""
+  allow="autoplay; encrypted-media"
+  title="Menua Bersama - Anggis Devaki">
+</iframe>
+
+
 <main>
 
-<!-- HALAMAN COUNTDOWN -->
+<!-- COUNTDOWN -->
 <section class="panel" id="lock">
 
   <div class="heart">💗</div>
@@ -220,7 +237,7 @@ canvas {
 </section>
 
 
-<!-- HALAMAN PERTANYAAN -->
+<!-- QUIZ -->
 <section class="panel hidden" id="quiz">
 
   <div class="heart">🥰</div>
@@ -237,12 +254,14 @@ canvas {
 
   <div id="answers"></div>
 
-  <p class="small">Pilih jawabanmu, babe.</p>
+  <p class="small">
+    Pilih jawabanmu, babe.
+  </p>
 
 </section>
 
 
-<!-- HALAMAN PESAN RAHASIA -->
+<!-- PESAN RAHASIA -->
 <section class="panel hidden" id="envelope">
 
   <div class="heart">💗</div>
@@ -263,18 +282,22 @@ canvas {
 </section>
 
 
-<!-- HALAMAN SURAT TAHUN BARU -->
+<!-- SURAT TAHUN BARU -->
 <section class="panel hidden" id="letter">
 
   <div class="heart">💞</div>
 
-  <div class="eyebrow">12:00 AM · 2027</div>
+  <div class="eyebrow">
+    12:00 AM · 2027
+  </div>
 
   <h1>Happy New Year, Babe! ✨</h1>
 
   <div id="message">
 
-    <p>Happy New Year 2027, sayangkuuu! 🥂💗</p>
+    <p>
+      Happy New Year 2027, sayangkuuu! 🥂💗
+    </p>
 
     <p>
       Terima kasih ya karena sampai hari ini kamu masih di sini,
@@ -308,33 +331,6 @@ canvas {
     With all my love, always. 💋
   </div>
 
-
-  <!-- MUSIK -->
-  <div class="music-box">
-
-    <div class="music-title">
-      🎵 Our Song: Menua Bersama
-    </div>
-
-    <p class="small">
-      Anggis Devaki · A song for us 💗
-    </p>
-
-    <iframe
-      id="musicFrame"
-      src=""
-      title="Menua Bersama - Anggis Devaki"
-      allow="autoplay; encrypted-media; picture-in-picture"
-      allowfullscreen>
-    </iframe>
-
-    <p class="small">
-      Jika musik belum berbunyi, tekan tombol Play
-      pada pemutar lagu di atas.
-    </p>
-
-  </div>
-
 </section>
 
 </main>
@@ -342,7 +338,43 @@ canvas {
 
 <script>
 
+// ===================================
+// MUSIK MENUa BERSAMA
+// ===================================
+
+const musicButton = document.getElementById('musicButton');
+const musicFrame = document.getElementById('musicFrame');
+
+let isPlaying = false;
+
+musicButton.addEventListener('click', () => {
+
+  if (!isPlaying) {
+
+    musicFrame.src =
+      'https://www.youtube-nocookie.com/embed/VIDEO_ID?autoplay=1&playsinline=1';
+
+    musicButton.textContent = '⏸️ Pause Music';
+
+    isPlaying = true;
+
+  } else {
+
+    musicFrame.src = '';
+
+    musicButton.textContent = '🎵 Play Our Song';
+
+    isPlaying = false;
+
+  }
+
+});
+
+
+// ===================================
 // COUNTDOWN
+// ===================================
+
 const target = new Date(
   '2027-01-01T00:00:00+07:00'
 ).getTime();
@@ -357,28 +389,37 @@ function tick() {
   if (left <= 0) {
 
     clock.textContent = '00:00:00';
+
     openBtn.disabled = false;
 
     document.getElementById('status').textContent =
       'It’s time, babe. Your surprise is ready! 💖';
 
     return;
+
   }
 
   const h = Math.floor(left / 3600000);
+
   const m = Math.floor(left % 3600000 / 60000);
+
   const s = Math.floor(left % 60000 / 1000);
 
   clock.textContent = [h, m, s]
     .map(v => String(v).padStart(2, '0'))
     .join(':');
+
 }
 
 tick();
+
 setInterval(tick, 1000);
 
 
-// PINDAH KE QUIZ
+// ===================================
+// MULAI SURPRISE
+// ===================================
+
 function startSurprise() {
 
   document.getElementById('lock').classList.add('hidden');
@@ -390,10 +431,12 @@ function startSurprise() {
   showQuestion();
 
   floatHearts();
+
 }
 
 
 // TOMBOL COUNTDOWN
+
 openBtn.addEventListener('click', () => {
 
   if (Date.now() < target) return;
@@ -403,8 +446,12 @@ openBtn.addEventListener('click', () => {
 });
 
 
-// PREVIEW RAHASIA: KETUK HATI 5 KALI
+// ===================================
+// PREVIEW RAHASIA KETUK HATI 5 KALI
+// ===================================
+
 let secretTaps = 0;
+
 let secretTimer;
 
 document.querySelector('#lock .heart').addEventListener('click', () => {
@@ -430,7 +477,10 @@ document.querySelector('#lock .heart').addEventListener('click', () => {
 });
 
 
-// PERTANYAAN
+// ===================================
+// QUIZ
+// ===================================
+
 let step = 0;
 
 const qs = [
@@ -461,6 +511,7 @@ function showQuestion() {
     const b = document.createElement('button');
 
     b.className = 'answer';
+
     b.textContent = label;
 
     b.onclick = () => {
@@ -492,7 +543,10 @@ function showQuestion() {
 showQuestion();
 
 
-// ANIMASI HATI
+// ===================================
+// ANIMASI HATI MELAYANG
+// ===================================
+
 function floatHearts() {
 
   for (let i = 0; i < 18; i++) {
@@ -505,9 +559,11 @@ function floatHearts() {
 
     e.style.left = Math.random() * 100 + 'vw';
 
-    e.style.animationDuration = (5 + Math.random() * 6) + 's';
+    e.style.animationDuration =
+      (5 + Math.random() * 6) + 's';
 
-    e.style.fontSize = (18 + Math.random() * 25) + 'px';
+    e.style.fontSize =
+      (18 + Math.random() * 25) + 'px';
 
     document.body.appendChild(e);
 
@@ -518,7 +574,10 @@ function floatHearts() {
 }
 
 
+// ===================================
 // KEMBANG API HATI
+// ===================================
+
 const canvas = document.getElementById('fx');
 
 const ctx = canvas.getContext('2d');
@@ -605,7 +664,9 @@ function animate() {
   for (const p of particles) {
 
     p.x += p.vx;
+
     p.y += p.vy;
+
     p.vy += .018;
 
     ctx.fillStyle =
@@ -645,16 +706,15 @@ function celebrate() {
 }
 
 
-// TOMBOL LANJUT + MULAI MUSIK
+// ===================================
+// TOMBOL LANJUT KE SURAT
+// ===================================
+
 document.getElementById('continueLetter').addEventListener('click', () => {
 
   document.getElementById('envelope').classList.add('hidden');
 
   document.getElementById('letter').classList.remove('hidden');
-
-  // Memulai video musik resmi
-  document.getElementById('musicFrame').src =
-    'https://www.youtube.com/embed/utCHHUIbjuQ?autoplay=1&playsinline=1&rel=0';
 
   celebrate();
 
