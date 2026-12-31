@@ -153,11 +153,7 @@ function heartPath(x,y,size){ctx.beginPath();ctx.moveTo(x,y+size*.35);ctx.bezier
 function burst(){const x=Math.random()*innerWidth,y=innerHeight*(.15+Math.random()*.45);for(let i=0;i<28;i++){const a=Math.PI*2*i/28;particles.push({x,y,vx:Math.cos(a)*(1.5+Math.random()*3),vy:Math.sin(a)*(1.5+Math.random()*3),life:90,size:5+Math.random()*5})}}
 function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life-->0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;ctx.fillStyle=`hsla(${330+Math.random()*25},95%,${60+Math.random()*15}%,${p.life/90})`;heartPath(p.x,p.y,p.size);ctx.fill()}requestAnimationFrame(animate)}animate();
 function celebrate(){for(let i=0;i<9;i++)setTimeout(burst,i*260);setInterval(()=>{if(!document.getElementById('letter').classList.contains('hidden'))burst()},1800)}
-document.getElementById('openLetter').addEventListener('click',()=>{
- document.getElementById('secretMessage').classList.remove('hidden');
- document.getElementById('openLetter').classList.add('hidden');
- floatHearts();
-});
+
 
 document.getElementById('continueLetter').addEventListener('click',()=>{
  document.getElementById('envelope').classList.add('hidden');
