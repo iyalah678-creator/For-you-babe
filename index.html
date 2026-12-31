@@ -9,7 +9,6 @@
 :root {
   --pink: #ff4f91;
   --deep: #4a1231;
-  --light: #fff0f6;
 }
 
 * {
@@ -78,6 +77,14 @@ button:active {
   transform: scale(.96);
 }
 
+button:disabled {
+  background: #d9a6bb;
+  color: #fff;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: .8;
+}
+
 .secondary {
   background: #f7b5d0;
   color: #702344;
@@ -89,12 +96,10 @@ button:active {
 }
 
 @keyframes beat {
-  50% {
-    transform: scale(1.2);
-  }
+  50% { transform: scale(1.2); }
 }
 
-/* COUNTDOWN KOTAK */
+/* COUNTDOWN */
 
 .countdown-boxes {
   display: flex;
@@ -152,7 +157,7 @@ button:active {
   }
 }
 
-/* PEMUTAR MUSIK */
+/* MUSIK */
 
 .music-dock {
   position: relative;
@@ -168,8 +173,6 @@ button:active {
 .music-dock button {
   margin: 8px 0 3px;
 }
-
-/* VIDEO YOUTUBE TERSEMBUNYI */
 
 .music-frame {
   position: fixed;
@@ -188,7 +191,7 @@ button:active {
   text-align: left;
 }
 
-/* ANIMASI HATI */
+/* HATI MELAYANG */
 
 .floating-heart {
   position: fixed;
@@ -210,6 +213,7 @@ button:active {
 #secretHeart {
   cursor: pointer;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 </style>
 </head>
@@ -274,7 +278,7 @@ button:active {
     Something special is waiting for you, my love. 💌
   </p>
 
-  <button id="openSurprise">
+  <button id="openSurprise" disabled>
     Open your surprise 💌
   </button>
 
@@ -393,13 +397,12 @@ button:active {
 <script>
 
 // =================================
-// PINDAH HALAMAN
+// NAVIGASI HALAMAN
 // =================================
 
 const panels = document.querySelectorAll(".panel");
 
 function showPanel(id) {
-
   panels.forEach(panel => {
     panel.classList.add("hidden");
   });
@@ -410,20 +413,29 @@ function showPanel(id) {
     top: 0,
     behavior: "smooth"
   });
-
 }
 
 // =================================
-// COUNTDOWN TAHUN BARU 2027
+// WAKTU COUNTDOWN
 // =================================
 
 const targetDate =
   new Date("2027-01-01T00:00:00+07:00").getTime();
 
+const openButton =
+  document.getElementById("openSurprise");
+
 function updateCountdown() {
 
   const now = Date.now();
   const distance = targetDate - now;
+
+  // Tombol hanya aktif setelah jam 00.00 WIB
+  if (now >= targetDate) {
+    openButton.disabled = false;
+  } else {
+    openButton.disabled = true;
+  }
 
   if (distance <= 0) {
 
@@ -436,18 +448,9 @@ function updateCountdown() {
   }
 
   const days = Math.floor(distance / 86400000);
-
-  const hours = Math.floor(
-    (distance / 3600000) % 24
-  );
-
-  const minutes = Math.floor(
-    (distance / 60000) % 60
-  );
-
-  const seconds = Math.floor(
-    (distance / 1000) % 60
-  );
+  const hours = Math.floor((distance / 3600000) % 24);
+  const minutes = Math.floor((distance / 60000) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
 
   document.getElementById("days").textContent =
     String(days).padStart(2, "0");
@@ -460,31 +463,33 @@ function updateCountdown() {
 
   document.getElementById("seconds").textContent =
     String(seconds).padStart(2, "0");
-
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
 // =================================
-// TOMBOL KEJUTAN
+// TOMBOL NORMAL
+// HANYA BISA DIBUKA SETELAH JAM 12
 // =================================
 
-document
-  .getElementById("openSurprise")
-  .addEventListener("click", () => {
+openButton.addEventListener("click", () => {
+
+  if (Date.now() >= targetDate) {
     showPanel("quiz1");
-  });
+  }
+
+});
 
 // =================================
-// AKSES RAHASIA MELALUI HATI
+// HIDDEN PREVIEW
+// KETUK HATI 5 KALI
 // =================================
 
 let heartTaps = 0;
 let heartTimer;
 
-document
-  .getElementById("secretHeart")
+document.getElementById("secretHeart")
   .addEventListener("click", () => {
 
     heartTaps++;
@@ -511,30 +516,25 @@ document
 // =================================
 
 document.querySelectorAll(".answer1").forEach(button => {
-
   button.addEventListener("click", () => {
     showPanel("quiz2");
   });
-
 });
 
 document.querySelectorAll(".answer2").forEach(button => {
-
   button.addEventListener("click", () => {
     showPanel("envelope");
   });
-
 });
 
-document
-  .getElementById("continueLetter")
+document.getElementById("continueLetter")
   .addEventListener("click", () => {
     showPanel("letter");
   });
 
 // =================================
 // MUSIK MENUa BERSAMA
-// MULAI DARI DETIK KE-7
+// MULAI DETIK KE-7
 // =================================
 
 const musicButton =
@@ -553,17 +553,13 @@ musicButton.addEventListener("click", () => {
   if (!isPlaying) {
 
     musicFrame.src = songURL;
-
     musicButton.textContent = "⏸ Pause Music";
-
     isPlaying = true;
 
   } else {
 
     musicFrame.src = "";
-
     musicButton.textContent = "▶ Play Our Song";
-
     isPlaying = false;
 
   }
@@ -577,7 +573,6 @@ musicButton.addEventListener("click", () => {
 function createHeart() {
 
   const heart = document.createElement("div");
-
   heart.className = "floating-heart";
 
   const hearts = ["💗", "💕", "💖", "💞", "❤️"];
@@ -585,8 +580,7 @@ function createHeart() {
   heart.textContent =
     hearts[Math.floor(Math.random() * hearts.length)];
 
-  heart.style.left =
-    Math.random() * 100 + "vw";
+  heart.style.left = Math.random() * 100 + "vw";
 
   heart.style.animationDuration =
     (6 + Math.random() * 5) + "s";
