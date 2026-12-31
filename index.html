@@ -9,6 +9,7 @@
 :root {
   --pink: #ff4f91;
   --deep: #4a1231;
+  --light: #fff0f6;
 }
 
 * {
@@ -18,710 +19,409 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: Georgia, serif;
   color: var(--deep);
-  background:
-    radial-gradient(circle at 20% 15%, #ffd2e3, transparent 32%),
-    radial-gradient(circle at 80% 85%, #ffc0d7, transparent 34%),
-    linear-gradient(135deg, #fff0f6, #f8d6e7);
-  display: grid;
-  place-items: center;
-  overflow-x: hidden;
+  background: linear-gradient(135deg, #ffe0ec, #fff5f8, #ffd1e3);
   text-align: center;
-}
-
-main {
-  width: min(92vw, 620px);
-  padding: 75px 22px 30px;
-  position: relative;
-  z-index: 2;
+  overflow-x: hidden;
 }
 
 .panel {
-  background: #ffffffd9;
-  border: 1px solid #fff;
-  box-shadow: 0 18px 60px #9d31552b;
+  width: min(92%, 540px);
+  min-height: 75vh;
+  margin: 35px auto;
+  padding: 35px 24px;
+  background: rgba(255,255,255,.88);
   border-radius: 28px;
-  padding: clamp(25px, 6vw, 48px);
-  backdrop-filter: blur(8px);
-}
-
-.eyebrow {
-  font: 600 11px/1.4 Arial, sans-serif;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: #bd4778;
-}
-
-h1 {
-  font-size: clamp(34px, 8vw, 56px);
-  line-height: 1.05;
-  margin: 14px 0;
-  color: #9d285d;
-}
-
-p {
-  font-size: clamp(16px, 3.8vw, 19px);
-  line-height: 1.65;
-}
-
-#clock {
-  font: 700 clamp(28px, 8vw, 42px)/1.3 Arial, sans-serif;
-  color: #d52f78;
-  letter-spacing: 2px;
-  margin: 22px 0;
-}
-
-.small {
-  font: 13px Arial, sans-serif;
-  color: #98617a;
-}
-
-button {
-  border: 0;
-  border-radius: 999px;
-  padding: 14px 24px;
-  margin: 8px;
-  background: linear-gradient(135deg, #ff6da5, #d92d78);
-  color: white;
-  font-weight: 700;
-  font-size: 15px;
-  cursor: pointer;
-  box-shadow: 0 8px 20px #d92d7840;
-  transition: .2s;
-}
-
-button:hover {
-  transform: translateY(-2px);
-}
-
-button:disabled {
-  opacity: .45;
-  cursor: not-allowed;
-  transform: none;
+  box-shadow: 0 12px 40px rgba(180,50,100,.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
 }
 
 .hidden {
   display: none !important;
 }
 
+h1 {
+  color: #d52f78;
+  font-size: 2.1rem;
+}
+
+h2 {
+  color: #d52f78;
+  line-height: 1.5;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
 .heart {
-  font-size: 48px;
-  animation: pulse 1.2s infinite;
-  display: inline-block;
+  font-size: 65px;
+  animation: beat 1s infinite;
 }
 
-@keyframes pulse {
-  50% { transform: scale(1.18); }
+@keyframes beat {
+  50% { transform: scale(1.2); }
 }
 
-.question {
-  font-size: clamp(21px, 5vw, 28px);
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 23px;
+  margin: 9px;
+  background: var(--pink);
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(220,50,120,.2);
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.secondary {
+  background: #f7b5d0;
+  color: #702344;
+}
+
+#countdown {
+  font-size: 1.6rem;
+  color: #d52f78;
   font-weight: bold;
   margin: 20px 0;
 }
 
-.answer {
-  background: #fff0f6;
-  color: #a32d62;
-  border: 1px solid #ffc1d8;
-  box-shadow: none;
+.small {
+  font-size: .9rem;
+  opacity: .75;
 }
 
-#message {
-  font-size: 18px;
+.letter {
+  text-align: left;
+  white-space: normal;
 }
 
-.signature {
-  font-style: italic;
-  color: #bd4778;
-  margin-top: 28px;
+.letter p {
+  margin-bottom: 17px;
 }
 
-.float {
+.music-dock {
+  position: relative;
+  z-index: 10;
+  width: min(92%, 540px);
+  margin: 15px auto 0;
+  padding: 12px;
+  background: rgba(255,255,255,.92);
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(180,50,100,.15);
+}
+
+.music-dock button {
+  margin: 3px;
+}
+
+.music-frame-wrap {
+  display: none;
+  margin: 12px auto 0;
+  max-width: 100%;
+}
+
+.music-frame-wrap.show {
+  display: block;
+}
+
+.music-frame-wrap iframe {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  margin: auto;
+  border: 0;
+  border-radius: 12px;
+}
+
+.floating-heart {
   position: fixed;
-  bottom: -40px;
-  z-index: 1;
+  bottom: -30px;
+  font-size: 20px;
+  opacity: .65;
   pointer-events: none;
-  animation: rise linear forwards;
-  opacity: .8;
+  animation: floatUp 8s linear forwards;
+  z-index: 1;
 }
 
-@keyframes rise {
+@keyframes floatUp {
   to {
-    transform: translateY(-115vh) rotate(30deg);
+    transform: translateY(-110vh) rotate(360deg);
     opacity: 0;
   }
 }
 
-canvas {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 3;
-}
-
-/* TOMBOL MUSIK */
-.music-control {
-  position: fixed;
-  top: 12px;
-  right: 12px;
-  z-index: 20;
-}
-
-.music-control button {
-  font-size: 13px;
-  padding: 12px 17px;
-  margin: 0;
-}
-
-/* PEMUTAR MUSIK */
-.music-frame {
-  position: fixed;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
+#secretHeart {
+  cursor: pointer;
+  user-select: none;
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="fx"></canvas>
-
-<!-- TOMBOL MUSIK SELALU TERSEDIA -->
-<div class="music-control">
-  <button id="musicButton">
-    🎵 Play Our Song
-  </button>
+<!-- PEMUTAR MUSIK: TETAP ADA DI SEMUA HALAMAN -->
+<div class="music-dock">
+  <div>🎵 <strong>Our Special Song</strong> 💗</div>
+  <button id="musicButton">▶ Play Our Song</button>
+  <div class="music-frame-wrap" id="musicFrameWrap">
+    <iframe
+      id="musicFrame"
+      title="Menua Bersama - Anggis Devaki"
+      src=""
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <div class="small">Menua Bersama — Anggis Devaki</div>
 </div>
 
-<iframe
-  id="musicFrame"
-  class="music-frame"
-  src=""
-  allow="autoplay; encrypted-media"
-  title="Menua Bersama - Anggis Devaki">
-</iframe>
-
-
-<main>
-
-<!-- COUNTDOWN -->
+<!-- HALAMAN COUNTDOWN -->
 <section class="panel" id="lock">
-
-  <div class="heart">💗</div>
-
-  <div class="eyebrow">
-    A little surprise for my favorite person
-  </div>
-
-  <h1>Something special<br>is waiting for you…</h1>
-
-  <p>
-    Jangan dibuka dulu ya, babe.
-    Ada sesuatu yang cuma boleh kamu lihat saat tahun berganti. 🥹
-  </p>
-
-  <div id="clock">00:00:00</div>
-
-  <p class="small" id="status">
-    Menuju 1 Januari 2027 · 00.00 WIB
-  </p>
-
-  <button id="open" disabled>
-    Open your surprise 💌
-  </button>
-
+  <div class="heart" id="secretHeart">💗</div>
+  <h1>For You, Babe</h1>
+  <p>A little surprise for my favorite person.</p>
+  <h2>Happy New Year 2027! 🥂</h2>
+  <p>Our new chapter begins in...</p>
+  <div id="countdown">Loading...</div>
+  <p class="small">Ada kejutan kecil yang menunggumu, sayang.</p>
+  <button id="openSurprise">Open your surprise 💌</button>
+  <p class="small">Psst... ketuk hati di atas 5 kali untuk membuka lebih awal 💗</p>
 </section>
 
-
-<!-- QUIZ -->
-<section class="panel hidden" id="quiz">
-
-  <div class="heart">🥰</div>
-
-  <div class="eyebrow">
-    Before the new year message…
-  </div>
-
-  <h1 id="qtitle">One little question</h1>
-
-  <div class="question" id="qtext">
-    Apakah kamu akan selalu sayang sama aku?
-  </div>
-
-  <div id="answers"></div>
-
-  <p class="small">
-    Pilih jawabanmu, babe.
-  </p>
-
+<!-- PERTANYAAN PERTAMA -->
+<section class="panel hidden" id="quiz1">
+  <div class="heart">🥺</div>
+  <h2>One little question, babe...</h2>
+  <p>Apakah kamu akan selalu sayang sama aku?</p>
+  <button class="answer1">Selalu 💗</button>
+  <button class="answer1 secondary">Iya dong 😚</button>
 </section>
 
+<!-- PERTANYAAN KEDUA -->
+<section class="panel hidden" id="quiz2">
+  <div class="heart">🫶</div>
+  <h2>And one more...</h2>
+  <p>Apakah kamu akan sama aku terus di 2027?</p>
+  <button class="answer2">Iya 🥹</button>
+  <button class="answer2 secondary">Pasti! 💞</button>
+</section>
 
-<!-- PESAN RAHASIA -->
+<!-- LOVE NOTE -->
 <section class="panel hidden" id="envelope">
-
   <div class="heart">💗</div>
-
   <div id="secretMessage">
-
-    <h2 style="color:#d52f78;line-height:1.5">
+    <h2>
       Karna kamu maksa sama-sama dan maksa sayang sama aku,
       This Little Love Note Is for You Babe 🫶🫶😚😚
     </h2>
-
-    <button id="continueLetter">
-      Continue, my love 💗
-    </button>
-
+    <button id="continueLetter">Continue, my love 💗</button>
   </div>
-
 </section>
-
 
 <!-- SURAT TAHUN BARU -->
 <section class="panel hidden" id="letter">
+  <div class="heart">💌</div>
+  <h1>For My Favorite Person</h1>
+  <h2>Happy New Year 2027, sayangkuuu! 🥂💗</h2>
 
-  <div class="heart">💞</div>
-
-  <div class="eyebrow">
-    12:00 AM · 2027
-  </div>
-
-  <h1>Happy New Year, Babe! ✨</h1>
-
-  <div id="message">
-
-    <p>
-      Happy New Year 2027, sayangkuuu! 🥂💗
-    </p>
-
+  <div class="letter">
     <p>
       Terima kasih ya karena sampai hari ini kamu masih di sini,
       masih memilih untuk bersama aku, masih sayang sama aku,
       dan masih mau menjalani semuanya bareng-bareng.
-      Aku bersyukur banget punya kamu.
-      Terima kasih sudah jadi bagian dari hari-hariku,
-      jadi tempat cerita, tempat manja,
-      dan salah satu alasan aku tersenyum.
     </p>
 
     <p>
-      Di tahun 2027 ini, aku berharap hubungan kita semakin kuat,
-      semakin dewasa, dan semakin penuh kebahagiaan.
-      Semoga kita selalu bisa saling mengerti, saling menjaga,
-      saling percaya, dan nggak gampang menyerah saat ada masalah.
-      Semoga makin banyak cerita yang kita buat,
-      makin banyak tawa, pelukan, dan waktu bersama.
-      Semoga kita terus tumbuh, belajar, dan memilih satu sama lain—
-      bukan cuma di tahun ini, tapi seterusnya.
+      Aku bersyukur banget punya kamu. Terima kasih sudah jadi
+      bagian dari hari-hariku, jadi tempat cerita, tempat manja,
+      dan salah satu alasan aku bisa tersenyum.
     </p>
 
     <p>
-      I Love You dan aku harap kita tetap saling sayang setiap hari.
-      Let's make 2027 our sweetest year yet. 🫶
+      Mungkin perjalanan kita nggak selalu mudah. Akan ada
+      perbedaan, kesalahpahaman, dan hari-hari yang melelahkan.
+      Tapi aku berharap kita selalu punya alasan untuk saling
+      memahami, saling memaafkan, dan tetap memilih satu sama lain.
     </p>
 
+    <p>
+      Semoga di tahun 2027 ini kita semakin kuat, semakin dewasa,
+      semakin bahagia, dan semakin dekat dengan semua impian kita.
+    </p>
+
+    <p>
+      Aku nggak minta hubungan yang selalu sempurna.
+      Aku cuma ingin kita terus belajar, bertumbuh, dan menua
+      bersama, melewati banyak cerita dengan tangan yang tetap
+      saling menggenggam.
+    </p>
+
+    <p>
+      Thank you for being my home, my happiness, and my favorite
+      person. I love you, always. 💗
+    </p>
+
+    <p style="text-align:center; color:#d52f78; font-weight:bold;">
+      With all my love,<br>
+      Yours forever 💞
+    </p>
   </div>
 
-  <div class="signature">
-    With all my love, always. 💋
-  </div>
-
+  <div class="heart">❤️</div>
+  <p>Here's to us and many more years together! 🥂</p>
 </section>
 
-</main>
-
-
 <script>
+// =================================
+// NAVIGASI HALAMAN
+// =================================
 
-// ===================================
+const panels = document.querySelectorAll(".panel");
+
+function showPanel(id) {
+  panels.forEach(panel => panel.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// =================================
+// COUNTDOWN TAHUN BARU 2027
+// =================================
+
+const targetDate = new Date("2027-01-01T00:00:00+07:00").getTime();
+const countdown = document.getElementById("countdown");
+
+function updateCountdown() {
+  const now = Date.now();
+  const distance = targetDate - now;
+
+  if (distance <= 0) {
+    countdown.textContent = "HAPPY NEW YEAR 2027! 🎉";
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
+
+  countdown.textContent =
+    `${days} hari ${hours} jam ${minutes} menit ${seconds} detik`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// =================================
+// TOMBOL KEJUTAN
+// =================================
+
+document.getElementById("openSurprise").addEventListener("click", () => {
+  showPanel("quiz1");
+});
+
+// Ketuk hati 5 kali untuk membuka lebih awal
+let heartTaps = 0;
+let heartTimer;
+
+document.getElementById("secretHeart").addEventListener("click", () => {
+  heartTaps++;
+  clearTimeout(heartTimer);
+
+  if (heartTaps >= 5) {
+    heartTaps = 0;
+    showPanel("quiz1");
+  } else {
+    heartTimer = setTimeout(() => {
+      heartTaps = 0;
+    }, 2500);
+  }
+});
+
+// =================================
+// QUIZ
+// =================================
+
+document.querySelectorAll(".answer1").forEach(button => {
+  button.addEventListener("click", () => {
+    showPanel("quiz2");
+  });
+});
+
+document.querySelectorAll(".answer2").forEach(button => {
+  button.addEventListener("click", () => {
+    showPanel("envelope");
+  });
+});
+
+document.getElementById("continueLetter").addEventListener("click", () => {
+  showPanel("letter");
+});
+
+// =================================
 // MUSIK MENUa BERSAMA
-// ===================================
+// Mulai dari detik ke-7
+// =================================
 
-const musicButton = document.getElementById('musicButton');
-const musicFrame = document.getElementById('musicFrame');
+const musicButton = document.getElementById("musicButton");
+const musicFrame = document.getElementById("musicFrame");
+const musicFrameWrap = document.getElementById("musicFrameWrap");
 
 let isPlaying = false;
 
-musicButton.addEventListener('click', () => {
+const songURL =
+  "https://www.youtube-nocookie.com/embed/utCHHUIbjuQ?autoplay=1&playsinline=1&start=7";
 
+musicButton.addEventListener("click", () => {
   if (!isPlaying) {
-
-    musicFrame.src =
-      'https://www.youtube-nocookie.com/embed/utCHHUIbjuQ?autoplay=1&playsinline=1';
-
-    musicButton.textContent = '⏸️ Pause Music';
-
+    musicFrame.src = songURL;
+    musicFrameWrap.classList.add("show");
+    musicButton.textContent = "⏸ Pause Music";
     isPlaying = true;
-
   } else {
-
-    musicFrame.src = '';
-
-    musicButton.textContent = '🎵 Play Our Song';
-
+    musicFrame.src = "";
+    musicFrameWrap.classList.remove("show");
+    musicButton.textContent = "▶ Play Our Song";
     isPlaying = false;
-
   }
-
 });
 
+// =================================
+// ANIMASI HATI
+// =================================
 
-// ===================================
-// COUNTDOWN
-// ===================================
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "floating-heart";
 
-const target = new Date(
-  '2027-01-01T00:00:00+07:00'
-).getTime();
+  const hearts = ["💗", "💕", "💖", "💞", "❤️"];
+  heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
 
-const clock = document.getElementById('clock');
-const openBtn = document.getElementById('open');
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (6 + Math.random() * 5) + "s";
 
-function tick() {
+  document.body.appendChild(heart);
 
-  const left = target - Date.now();
-
-  if (left <= 0) {
-
-    clock.textContent = '00:00:00';
-
-    openBtn.disabled = false;
-
-    document.getElementById('status').textContent =
-      'It’s time, babe. Your surprise is ready! 💖';
-
-    return;
-
-  }
-
-  const h = Math.floor(left / 3600000);
-
-  const m = Math.floor(left % 3600000 / 60000);
-
-  const s = Math.floor(left % 60000 / 1000);
-
-  clock.textContent = [h, m, s]
-    .map(v => String(v).padStart(2, '0'))
-    .join(':');
-
+  setTimeout(() => heart.remove(), 11000);
 }
 
-tick();
-
-setInterval(tick, 1000);
-
-
-// ===================================
-// MULAI SURPRISE
-// ===================================
-
-function startSurprise() {
-
-  document.getElementById('lock').classList.add('hidden');
-
-  document.getElementById('quiz').classList.remove('hidden');
-
-  step = 0;
-
-  showQuestion();
-
-  floatHearts();
-
-}
-
-
-// TOMBOL COUNTDOWN
-
-openBtn.addEventListener('click', () => {
-
-  if (Date.now() < target) return;
-
-  startSurprise();
-
-});
-
-
-// ===================================
-// PREVIEW RAHASIA KETUK HATI 5 KALI
-// ===================================
-
-let secretTaps = 0;
-
-let secretTimer;
-
-document.querySelector('#lock .heart').addEventListener('click', () => {
-
-  secretTaps++;
-
-  clearTimeout(secretTimer);
-
-  if (secretTaps >= 5) {
-
-    secretTaps = 0;
-
-    startSurprise();
-
-  } else {
-
-    secretTimer = setTimeout(() => {
-      secretTaps = 0;
-    }, 2500);
-
-  }
-
-});
-
-
-// ===================================
-// QUIZ
-// ===================================
-
-let step = 0;
-
-const qs = [
-
-  {
-    q: 'Apakah kamu akan selalu sayang sama aku?',
-    a: ['Selalu 💗', 'Iya dong 😚']
-  },
-
-  {
-    q: 'Apakah kamu akan sama aku terus di 2027?',
-    a: ['Iya 🥹', 'Pasti! 💞']
-  }
-
-];
-
-
-function showQuestion() {
-
-  document.getElementById('qtext').textContent = qs[step].q;
-
-  const wrap = document.getElementById('answers');
-
-  wrap.innerHTML = '';
-
-  qs[step].a.forEach(label => {
-
-    const b = document.createElement('button');
-
-    b.className = 'answer';
-
-    b.textContent = label;
-
-    b.onclick = () => {
-
-      step++;
-
-      if (step < qs.length) {
-
-        showQuestion();
-
-      } else {
-
-        document.getElementById('quiz').classList.add('hidden');
-
-        document.getElementById('envelope').classList.remove('hidden');
-
-        floatHearts();
-
-      }
-
-    };
-
-    wrap.appendChild(b);
-
-  });
-
-}
-
-showQuestion();
-
-
-// ===================================
-// ANIMASI HATI MELAYANG
-// ===================================
-
-function floatHearts() {
-
-  for (let i = 0; i < 18; i++) {
-
-    const e = document.createElement('div');
-
-    e.className = 'float';
-
-    e.textContent = ['💗', '💖', '💕', '💘', '🩷'][i % 5];
-
-    e.style.left = Math.random() * 100 + 'vw';
-
-    e.style.animationDuration =
-      (5 + Math.random() * 6) + 's';
-
-    e.style.fontSize =
-      (18 + Math.random() * 25) + 'px';
-
-    document.body.appendChild(e);
-
-    setTimeout(() => e.remove(), 12000);
-
-  }
-
-}
-
-
-// ===================================
-// KEMBANG API HATI
-// ===================================
-
-const canvas = document.getElementById('fx');
-
-const ctx = canvas.getContext('2d');
-
-let particles = [];
-
-function resize() {
-
-  canvas.width = innerWidth * devicePixelRatio;
-
-  canvas.height = innerHeight * devicePixelRatio;
-
-  ctx.setTransform(
-    devicePixelRatio, 0, 0,
-    devicePixelRatio, 0, 0
-  );
-
-}
-
-resize();
-
-addEventListener('resize', resize);
-
-
-function heartPath(x, y, size) {
-
-  ctx.beginPath();
-
-  ctx.moveTo(x, y + size * .35);
-
-  ctx.bezierCurveTo(
-    x - size, y - size * .25,
-    x - size * .5, y - size * .85,
-    x, y - size * .35
-  );
-
-  ctx.bezierCurveTo(
-    x + size * .5, y - size * .85,
-    x + size, y - size * .25,
-    x, y + size * .35
-  );
-
-  ctx.closePath();
-
-}
-
-
-function burst() {
-
-  const x = Math.random() * innerWidth;
-
-  const y = innerHeight * (.15 + Math.random() * .45);
-
-  for (let i = 0; i < 28; i++) {
-
-    const a = Math.PI * 2 * i / 28;
-
-    particles.push({
-
-      x,
-      y,
-
-      vx: Math.cos(a) * (1.5 + Math.random() * 3),
-
-      vy: Math.sin(a) * (1.5 + Math.random() * 3),
-
-      life: 90,
-
-      size: 5 + Math.random() * 5
-
-    });
-
-  }
-
-}
-
-
-function animate() {
-
-  ctx.clearRect(0, 0, innerWidth, innerHeight);
-
-  particles = particles.filter(p => p.life-- > 0);
-
-  for (const p of particles) {
-
-    p.x += p.vx;
-
-    p.y += p.vy;
-
-    p.vy += .018;
-
-    ctx.fillStyle =
-      `hsla(${330 + Math.random() * 25},95%,${60 + Math.random() * 15}%,${p.life / 90})`;
-
-    heartPath(p.x, p.y, p.size);
-
-    ctx.fill();
-
-  }
-
-  requestAnimationFrame(animate);
-
-}
-
-animate();
-
-
-function celebrate() {
-
-  for (let i = 0; i < 9; i++) {
-
-    setTimeout(burst, i * 260);
-
-  }
-
-  setInterval(() => {
-
-    if (!document.getElementById('letter').classList.contains('hidden')) {
-
-      burst();
-
-    }
-
-  }, 1800);
-
-}
-
-
-// ===================================
-// TOMBOL LANJUT KE SURAT
-// ===================================
-
-document.getElementById('continueLetter').addEventListener('click', () => {
-
-  document.getElementById('envelope').classList.add('hidden');
-
-  document.getElementById('letter').classList.remove('hidden');
-
-  celebrate();
-
-  floatHearts();
-
-});
-
+setInterval(createHeart, 900);
 </script>
 
 </body>
