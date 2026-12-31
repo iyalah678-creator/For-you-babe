@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For You, Babe 💗</title>
+<style>
+:root{--pink:#ff4f91;--deep:#4a1231;--cream:#fff6fa}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--deep);background:radial-gradient(circle at 20% 15%,#ffd2e3,transparent 32%),radial-gradient(circle at 80% 85%,#ffc0d7,transparent 34%),linear-gradient(135deg,#fff0f6,#f8d6e7);display:grid;place-items:center;overflow-x:hidden;text-align:center}
+main{width:min(92vw,620px);padding:30px 22px;position:relative;z-index:2}
+.panel{background:#ffffffd9;border:1px solid #fff;box-shadow:0 18px 60px #9d31552b;border-radius:28px;padding:clamp(25px,6vw,48px);backdrop-filter:blur(8px)}
+.eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#bd4778}
+h1{font-size:clamp(34px,8vw,56px);line-height:1.05;margin:14px 0;color:#9d285d}
+p{font-size:clamp(16px,3.8vw,19px);line-height:1.65}
+#clock{font:700 clamp(28px,8vw,42px)/1.3 Arial,sans-serif;color:#d52f78;letter-spacing:2px;margin:22px 0}
+.small{font:13px Arial,sans-serif;color:#98617a}
+button{border:0;border-radius:999px;padding:14px 24px;margin:8px;background:linear-gradient(135deg,#ff6da5,#d92d78);color:white;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 8px 20px #d92d7840;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.05)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.hidden{display:none!important}
+.heart{font-size:48px;animation:pulse 1.2s infinite;display:inline-block}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.question{font-size:clamp(21px,5vw,28px);font-weight:bold;margin:20px 0}
+.answer{background:#fff0f6;color:#a32d62;border:1px solid #ffc1d8;box-shadow:none}
+#message{font-size:18px}
+.signature{font-style:italic;color:#bd4778;margin-top:28px}
+.float{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:rise linear forwards;opacity:.8}
+@keyframes rise{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:3}
+a{color:#b72b69}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main>
+<section class="panel" id="lock">
+<div class="heart">💗</div>
+<div class="eyebrow">A little surprise for my favorite person</div>
+<h1>Something special<br>is waiting for you…</h1>
+<p>Jangan dibuka dulu ya, babe. Ada sesuatu yang cuma boleh kamu lihat saat tahun berganti. 🥹</p>
+<div id="clock">00:00:00</div>
+<p class="small" id="status">Menuju 1 Januari 2027 · 00.00 WIB</p>
+<button id="open" disabled>Open your surprise 💌</button>
+</section>
+
+<section class="panel hidden" id="quiz">
+<div class="heart">🥰</div>
+<div class="eyebrow">Before the new year message…</div>
+<h1 id="qtitle">One little question</h1>
+<div class="question" id="qtext">Apakah kamu akan selalu sayang sama aku?</div>
+<div id="answers">
+<button class="answer">Selalu 💗</button>
+<button class="answer">Iya dong 😚</button>
+</div>
+<p class="small" id="hint">Pilih jawabanmu, babe.</p>
+</section>
+
+<section class="panel hidden" id="letter">
+<div class="heart">💞</div>
+<div class="eyebrow">12:00 AM · 2027</div>
+<h1>Happy New Year, Babe! ✨</h1>
+<div id="message">
+<p>Happy New Year 2027, sayangkuuu! 🥂💗</p>
+<p>Terima kasih ya karena sampai hari ini kamu masih di sini, masih memilih untuk bersama aku, masih sayang sama aku, dan masih mau menjalani semuanya bareng-bareng. Aku bersyukur banget punya kamu. Terima kasih sudah jadi bagian dari hari-hariku, jadi tempat cerita, tempat manja, dan salah satu alasan aku tersenyum.</p>
+<p>Di tahun 2027 ini, aku berharap hubungan kita semakin kuat, semakin dewasa, dan semakin penuh kebahagiaan. Semoga kita selalu bisa saling mengerti, saling menjaga, saling percaya, dan nggak gampang menyerah saat ada masalah. Semoga makin banyak cerita indah yang kita buat, makin banyak tawa, pelukan, dan waktu bersama. Aku ingin kita terus tumbuh, belajar, dan memilih satu sama lain—bukan cuma di tahun ini, tapi seterusnya.</p>
+<p>Aku masih sayang kamu, dan aku harap kita tetap saling sayang setiap hari. Let's make 2027 our sweetest year yet. 🫶</p>
+<p><strong>Karna kamu maksa sama-sama dan maksa sayang sama aku, This is for you babe🫶🫶😚😚</strong></p>
+</div>
+<div class="signature">With all my love, always. 💋</div>
+</section>
+</main>
+<script>
+const target = new Date('2027-01-01T00:00:00+07:00').getTime();
+const clock = document.getElementById('clock'), openBtn = document.getElementById('open');
+function tick(){
+ const left = target - Date.now();
+ if(left <= 0){clock.textContent='00:00:00';openBtn.disabled=false;document.getElementById('status').textContent='It’s time, babe. Your surprise is ready! 💖';return}
+ const h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
+ clock.textContent=[h,m,s].map(v=>String(v).padStart(2,'0')).join(':');
+}
+tick();setInterval(tick,1000);
+openBtn.addEventListener('click',()=>{if(Date.now()<target)return;document.getElementById('lock').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');floatHearts();});
+let step=0;
+const qs=[
+ {q:'Apakah kamu akan selalu sayang sama aku?',a:['Selalu 💗','Iya dong 😚']},
+ {q:'Apakah kamu akan sama aku terus di 2027?',a:['Iya 🥹','Pasti! 💞']}
+];
+function showQuestion(){document.getElementById('qtext').textContent=qs[step].q;const wrap=document.getElementById('answers');wrap.innerHTML='';qs[step].a.forEach(label=>{const b=document.createElement('button');b.className='answer';b.textContent=label;b.onclick=()=>{step++;if(step<qs.length)showQuestion();else{document.getElementById('quiz').classList.add('hidden');document.getElementById('letter').classList.remove('hidden');celebrate();floatHearts();}};wrap.appendChild(b)});}
+showQuestion();
+function floatHearts(){for(let i=0;i<18;i++){const e=document.createElement('div');e.className='float';e.textContent=['💗','💖','💕','💘','🩷'][i%5];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(5+Math.random()*6)+'s';e.style.fontSize=(18+Math.random()*25)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),12000)}}
+const canvas=document.getElementById('fx'),ctx=canvas.getContext('2d');let particles=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}resize();addEventListener('resize',resize);
+function heartPath(x,y,size){ctx.beginPath();ctx.moveTo(x,y+size*.35);ctx.bezierCurveTo(x-size,y-size*.25,x-size*.5,y-size*.85,x,y-size*.35);ctx.bezierCurveTo(x+size*.5,y-size*.85,x+size,y-size*.25,x,y+size*.35);ctx.closePath()}
+function burst(){const x=Math.random()*innerWidth,y=innerHeight*(.15+Math.random()*.45);for(let i=0;i<28;i++){const a=Math.PI*2*i/28;particles.push({x,y,vx:Math.cos(a)*(1.5+Math.random()*3),vy:Math.sin(a)*(1.5+Math.random()*3),life:90,size:5+Math.random()*5})}}
+function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life-->0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;ctx.fillStyle=`hsla(${330+Math.random()*25},95%,${60+Math.random()*15}%,${p.life/90})`;heartPath(p.x,p.y,p.size);ctx.fill()}requestAnimationFrame(animate)}animate();
+function celebrate(){for(let i=0;i<9;i++)setTimeout(burst,i*260);setInterval(()=>{if(!document.getElementById('letter').classList.contains('hidden'))burst()},1800)}
+</script>
+</body>
+</html>
