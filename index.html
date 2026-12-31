@@ -63,8 +63,8 @@ a{color:#b72b69}
 <div id="message">
 <p>Happy New Year 2027, sayangkuuu! 🥂💗</p>
 <p>Terima kasih ya karena sampai hari ini kamu masih di sini, masih memilih untuk bersama aku, masih sayang sama aku, dan masih mau menjalani semuanya bareng-bareng. Aku bersyukur banget punya kamu. Terima kasih sudah jadi bagian dari hari-hariku, jadi tempat cerita, tempat manja, dan salah satu alasan aku tersenyum.</p>
-<p>Di tahun 2027 ini, aku berharap hubungan kita semakin kuat, semakin dewasa, dan semakin penuh kebahagiaan. Semoga kita selalu bisa saling mengerti, saling menjaga, saling percaya, dan nggak gampang menyerah saat ada masalah. Semoga makin banyak cerita indah yang kita buat, makin banyak tawa, pelukan, dan waktu bersama. Aku ingin kita terus tumbuh, belajar, dan memilih satu sama lain—bukan cuma di tahun ini, tapi seterusnya.</p>
-<p>Aku masih sayang kamu, dan aku harap kita tetap saling sayang setiap hari. Let's make 2027 our sweetest year yet. 🫶</p>
+<p>Di tahun 2027 ini, aku berharap hubungan kita semakin kuat, semakin dewasa, dan semakin penuh kebahagiaan. Semoga kita selalu bisa saling mengerti, saling menjaga, saling percaya, dan nggak gampang menyerah saat ada masalah. Semoga makin banyak cerita yang kita buat, makin banyak tawa, pelukan, dan waktu bersama. Semoga kita terus tumbuh, belajar, dan memilih satu sama lain—bukan cuma di tahun ini, tapi seterusnya.</p>
+<p>I Love You dan aku harap kita tetap saling sayang setiap hari. Let's make 2027 our sweetest year yet. 🫶</p>
 <p><strong>Karna kamu maksa sama-sama dan maksa sayang sama aku, This is for you babe🫶🫶😚😚</strong></p>
 </div>
 <div class="signature">With all my love, always. 💋</div>
@@ -80,7 +80,34 @@ function tick(){
  clock.textContent=[h,m,s].map(v=>String(v).padStart(2,'0')).join(':');
 }
 tick();setInterval(tick,1000);
-openBtn.addEventListener('click',()=>{if(Date.now()<target)return;document.getElementById('lock').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');floatHearts();});
+function startSurprise(){
+ document.getElementById('lock').classList.add('hidden');
+ document.getElementById('quiz').classList.remove('hidden');
+ step=0;
+ showQuestion();
+ floatHearts();
+}
+
+openBtn.addEventListener('click',()=>{
+ if(Date.now()<target)return;
+ startSurprise();
+});
+
+// TOMBOL RAHASIA: ketuk hati 5 kali
+let secretTaps=0;
+let secretTimer;
+
+document.querySelector('#lock .heart').addEventListener('click',()=>{
+ secretTaps++;
+ clearTimeout(secretTimer);
+
+ if(secretTaps>=5){
+   secretTaps=0;
+   startSurprise();
+ }else{
+   secretTimer=setTimeout(()=>secretTaps=0,2500);
+ }
+});
 let step=0;
 const qs=[
  {q:'Apakah kamu akan selalu sayang sama aku?',a:['Selalu 💗','Iya dong 😚']},
